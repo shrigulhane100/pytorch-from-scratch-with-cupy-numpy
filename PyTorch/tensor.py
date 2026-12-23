@@ -2,8 +2,8 @@ from re import L
 import numpy as np
 import weakref
 import warnings
-import _array as ap
-import dtypes
+from . import _array as ap
+from .dtypes import *
 from functools import wraps 
 from contextlib import contextmanager 
 
@@ -234,7 +234,7 @@ class Tensor:
                 else:
                     self.grad += self_grad
 
-                self.grad = None 
+                self_grad = None 
 
             if val_requires_grad:
                 val_grad = self._broadcasted_grad_accumulate(val_shape, input_grad)
@@ -248,7 +248,7 @@ class Tensor:
         requires_grad = (self.requires_grad or val_requires_grad) and Tensor.build_graph_enabled()
         output = Tensor(output,
                         requires_grad=requires_grad,
-                        grad_fn=_add_backward if self.requires_grad else None,
+                        grad_fn=_add_backward if requires_grad else None,
                         grad_fn_name="<AddBackward>" if requires_grad else None,
                         device=self.device)
 
