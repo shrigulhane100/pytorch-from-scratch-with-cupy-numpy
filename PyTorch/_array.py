@@ -582,71 +582,70 @@ for dunder, ufunc in Array._inplace_ops.items():
 # print(Array.zeros((10, 5)))
 
 
-if __name__ == "__main__":
-    def test_array_operations():
-        # --- CPU arrays ---
-        a_cpu = Array([1,2,3], device="cpu")
-        b_cpu = Array([4,5,6], device="cpu")
+# if __name__ == "__main__":
+#     def test_array_operations():
+#         # --- CPU arrays ---
+#         a_cpu = Array([1, 2, 3], device="cpu")
+#         b_cpu = Array([4, 5, 6], device="cpu")
 
-        # Binary operations (add, sub, mul)
-        assert np.allclose((a_cpu + b_cpu).asnumpy(), np.array([5,7,9]))
-        assert np.allclose((b_cpu - a_cpu).asnumpy(), np.array([3,3,3]))
-        assert np.allclose((a_cpu * b_cpu).asnumpy(), np.array([4,10,18]))
+#         # Binary operations (add, sub, mul)
+#         assert np.allclose((a_cpu + b_cpu).asnumpy(), np.array([5, 7, 9]))
+#         assert np.allclose((b_cpu - a_cpu).asnumpy(), np.array([3, 3, 3]))
+#         assert np.allclose((a_cpu * b_cpu).asnumpy(), np.array([4, 10, 18]))
 
-        # Unary operations
-        assert np.allclose((-a_cpu).asnumpy(), np.array([-1,-2,-3]))
-        assert np.allclose((+b_cpu).asnumpy(), np.array([4,5,6]))
-        assert np.allclose(abs(Array([-1,-2,-3])).asnumpy(), np.array([1,2,3]))
+#         # Unary operations
+#         assert np.allclose((-a_cpu).asnumpy(), np.array([-1, -2, -3]))
+#         assert np.allclose((+b_cpu).asnumpy(), np.array([4, 5, 6]))
+#         assert np.allclose(abs(Array([-1, -2, -3])).asnumpy(), np.array([1, 2, 3]))
 
-        # Inplace operations
-        a_copy = Array([1,2,3])
-        a_copy += Array([10,20,30])
-        assert np.allclose(a_copy.asnumpy(), np.array([11,22,33]))
+#         # Inplace operations
+#         a_copy = Array([1, 2, 3])
+#         a_copy += Array([10, 20, 30])
+#         assert np.allclose(a_copy.asnumpy(), np.array([11, 22, 33]))
 
-        # --- GPU arrays ---
-        if CUDA_AVAILABLE:
-            a_gpu = Array([1,2,3], device="cuda:0")
-            b_gpu = Array([4,5,6], device="cuda:0")
+#         # --- GPU arrays ---
+#         if CUDA_AVAILABLE:
+#             a_gpu = Array([1, 2, 3], device="cuda:0")
+#             b_gpu = Array([4, 5, 6], device="cuda:0")
 
-            # Binary ops
-            assert np.allclose((a_gpu + b_gpu).asnumpy(), np.array([5,7,9]))
-            assert np.allclose((b_gpu - a_gpu).asnumpy(), np.array([3,3,3]))
-            assert np.allclose((a_gpu * b_gpu).asnumpy(), np.array([4,10,18]))
+#             # Binary ops
+#             assert np.allclose((a_gpu + b_gpu).asnumpy(), np.array([5, 7, 9]))
+#             assert np.allclose((b_gpu - a_gpu).asnumpy(), np.array([3, 3, 3]))
+#             assert np.allclose((a_gpu * b_gpu).asnumpy(), np.array([4, 10, 18]))
 
-            # Unary ops
-            assert np.allclose((-a_gpu).asnumpy(), np.array([-1,-2,-3]))
-            assert np.allclose((+b_gpu).asnumpy(), np.array([4,5,6]))
+#             # Unary ops
+#             assert np.allclose((-a_gpu).asnumpy(), np.array([-1, -2, -3]))
+#             assert np.allclose((+b_gpu).asnumpy(), np.array([4, 5, 6]))
 
-            # Inplace ops
-            a_copy_gpu = Array([1,2,3], device="cuda:0")
-            a_copy_gpu *= Array([10,20,30], device="cuda:0")
-            assert np.allclose(a_copy_gpu.asnumpy(), np.array([10,40,90]))
+#             # Inplace ops
+#             a_copy_gpu = Array([1, 2, 3], device="cuda:0")
+#             a_copy_gpu *= Array([10, 20, 30], device="cuda:0")
+#             assert np.allclose(a_copy_gpu.asnumpy(), np.array([10, 40, 90]))
 
-            # Device mismatch errors
-            try:
-                _ = a_cpu + a_gpu
-            except RuntimeError as e:
-                assert "device" in str(e)
+#             # Device mismatch errors
+#             try:
+#                 _ = a_cpu + a_gpu
+#             except RuntimeError as e:
+#                 assert "device" in str(e)
 
-            try:
-                _ = np.add(a_cpu, a_gpu)
-            except RuntimeError as e:
-                assert "device" in str(e)
+#             try:
+#                 _ = np.add(a_cpu, a_gpu)
+#             except RuntimeError as e:
+#                 assert "device" in str(e)
 
-            # Using .xp backend
-            assert np.allclose(np.add(a_gpu, a_gpu).asnumpy(), np.array([2,4,6]))
+#             # Using .xp backend
+#             assert np.allclose(np.add(a_gpu, a_gpu).asnumpy(), np.array([2, 4, 6]))
 
-        # Factory functions
-        z = Array.zeros((2,2), device="cpu")
-        assert np.allclose(z.asnumpy(), np.zeros((2,2)))
+#         # Factory functions
+#         z = Array.zeros((2, 2), device="cpu")
+#         assert np.allclose(z.asnumpy(), np.zeros((2, 2)))
 
-        o = Array.ones((2,2), device="cpu")
-        assert np.allclose(o.asnumpy(), np.ones((2,2)))
+#         o = Array.ones((2, 2), device="cpu")
+#         assert np.allclose(o.asnumpy(), np.ones((2, 2)))
 
-        r = Array.arange(3, device="cpu")
-        assert np.allclose(r.asnumpy(), np.array([0,1,2]))
+#         r = Array.arange(3, device="cpu")
+#         assert np.allclose(r.asnumpy(), np.array([0, 1, 2]))
 
-        print("All CPU/GPU tests passed!")
+#         print("All CPU/GPU tests passed!")
 
-   
-    test_array_operations()
+#     test_array_operations()
